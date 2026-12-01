@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import DocumentHeader from '@/components/document-header'
+import { contributions } from '@/content/contributions'
 import { projects } from '@/content/projects'
 
 export const metadata: Metadata = {
@@ -27,27 +28,26 @@ export default function ProjectsIndex() {
           <span className="section-index">11 OCTOBER / OPEN SOURCE</span>
           <h2 id="contributions-title" className="contribution-heading">Open source contributions</h2>
           <ol className="publication-list contribution-list">
-            <li>
-              <article className="contribution-card">
-                <div className="contribution-heading-group">
-                  <span className="publication-meta">11O-007 / ADAFRUIT CIRCUP / MERGED UPSTREAM</span>
-                  <h3 className="publication-title">Circup clear-cache and README help</h3>
-                </div>
-                <p className="publication-summary">Added the boardless <code>circup clear-cache</code> command. It asks for confirmation before removing downloaded bundles and locally saved Circup data. The contribution also updated the README CLI help and added a test to keep that help example synchronized.</p>
-                <div className="contribution-facts">
-                  <p><span>PROJECT</span> Adafruit Circup</p>
-                  <p><span>STATUS</span> Merged into Adafruit’s Circup repository on 16 November 2026</p>
-                  <p><span>CI</span> Build CI / test passed</p>
-                </div>
-                <nav className="contribution-links" aria-label="11O-007 contribution links">
-                  <a className="text-action" href="https://github.com/adafruit/circup/pull/292" target="_blank" rel="noreferrer">Merged PR #292 <span aria-hidden="true">↗</span></a>
-                  <a className="text-action" href="https://github.com/shaxntanu/11O-007-circupClearCache" target="_blank" rel="noreferrer">Personal record <span aria-hidden="true">↗</span></a>
-                  <a className="text-action" href="https://github.com/ElevenOctober/11O-007-circupClearCache" target="_blank" rel="noreferrer">Eleven October record <span aria-hidden="true">↗</span></a>
-                  <a className="text-action" href="https://github.com/adafruit/circup/commit/9dbb3c017d88f75ce87072c7c7f3e45bf27f99ba" target="_blank" rel="noreferrer">Merge commit <span aria-hidden="true">↗</span></a>
-                  <a className="text-action" href="https://github.com/adafruit/circup/actions/runs/43895838326" target="_blank" rel="noreferrer">CI run <span aria-hidden="true">↗</span></a>
-                </nav>
-              </article>
-            </li>
+            {contributions.map((contribution) => (
+              <li key={contribution.articleId}>
+                <article className="contribution-card">
+                  <div className="contribution-heading-group">
+                    <span className="publication-meta">{contribution.articleId} / {contribution.project.toUpperCase()}</span>
+                    <h3 className="publication-title">{contribution.title}</h3>
+                  </div>
+                  <p className="publication-summary">{contribution.summary}</p>
+                  <div className="contribution-facts">
+                    <p><span>STATUS</span> {contribution.status}</p>
+                    {contribution.articleDate && <p><span>ARTICLE</span> {contribution.articleDate}</p>}
+                  </div>
+                  <nav className="contribution-links" aria-label={`${contribution.articleId} contribution links`}>
+                    {contribution.links.map((item) => (
+                      <a className="text-action" href={item.href} target="_blank" rel="noreferrer" key={item.href}>{item.label} <span aria-hidden="true">↗</span></a>
+                    ))}
+                  </nav>
+                </article>
+              </li>
+            ))}
           </ol>
         </section>
         <Link className="text-action document-back" href="/#solutions">Return to the orbit <span aria-hidden="true">↗</span></Link>
