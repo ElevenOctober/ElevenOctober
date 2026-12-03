@@ -91,4 +91,18 @@ export const contributions: ContributionRecord[] = [
       { label: 'Article', href: 'https://shaxntanu.hashnode.dev/when-a-circuitpython-module-becomes-a-package-fixing-circup-updates' },
     ],
   },
+  {
+    articleId: 'BLG-009',
+    articleDate: '2026-12-03',
+    title: 'Closing SD Card Files Before CircuitPython Resets the Bus',
+    project: 'Adafruit CircuitPython',
+    summary: 'Proposed a related shutdown-ordering change in PR #11647, which closed without merge. The later merged PR #12017 by Mikey Sklar flags FAT file wrappers for early finalization so open SD-card files can close before their bus resets.',
+    status: 'PR #11647 closed without merge. PR #12017 by Mikey Sklar merged into Adafruit CircuitPython on 3 December 2026.',
+    links: [
+      { label: 'Original PR #11647', href: 'https://github.com/adafruit/circuitpython/pull/11647' },
+      { label: 'Merged PR #12017', href: 'https://github.com/adafruit/circuitpython/pull/12017' },
+      { label: 'Issue #11562', href: 'https://github.com/adafruit/circuitpython/issues/11562' },
+      { label: 'Article', href: 'https://shaxntanu.hashnode.dev/closing-sd-card-files-before-circuitpython-resets-the-bus' },
+    ],
+  },
 ]
