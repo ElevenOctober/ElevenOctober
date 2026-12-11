@@ -105,4 +105,20 @@ export const contributions: ContributionRecord[] = [
       { label: 'Article', href: 'https://shaxntanu.hashnode.dev/closing-sd-card-files-before-circuitpython-resets-the-bus' },
     ],
   },
+  {
+    articleId: 'BLG-010',
+    articleDate: '2026-12-11',
+    title: 'Respect TCP Send Timeouts During lwIP Retries',
+    project: 'Adafruit CircuitPython',
+    summary: 'Applied one timeout budget across waiting for send space and retrying `tcp_write()`. Finite timeouts now return `ETIMEDOUT` when they expire, while zero-timeout behavior stays unchanged and a failed `tcp_write()` is not reported as success.',
+    status: 'PR #12084 merged into Adafruit CircuitPython on 11 December 2026. Build CI passed.',
+    links: [
+      { label: 'Merged PR #12084', href: 'https://github.com/adafruit/circuitpython/pull/12084' },
+      { label: 'Issue #12035', href: 'https://github.com/adafruit/circuitpython/issues/12035' },
+      { label: 'Personal record (private)', href: 'https://github.com/shaxntanu/11O-015-circuitpythonRp2SocketSendTimeout' },
+      { label: 'Eleven October record (private)', href: 'https://github.com/ElevenOctober/11O-015-circuitpythonRp2SocketSendTimeout' },
+      { label: 'Merge commit', href: 'https://github.com/adafruit/circuitpython/commit/5f652f5decade0015029916d4de08c9a32edb552' },
+      { label: 'Build CI', href: 'https://github.com/adafruit/circuitpython/actions/runs/48521236168/job/149066623349' },
+    ],
+  },
 ]
